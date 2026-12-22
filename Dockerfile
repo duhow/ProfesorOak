@@ -1,5 +1,4 @@
-FROM php:8.3.37-apache
-#FROM php:8.3.4-apache
+FROM php:8.3.38-apache
 
 RUN apt-get update && apt-get install -y libmemcached-dev libssl-dev zlib1g-dev \
 	  && pecl install memcached-3.2.0 \
