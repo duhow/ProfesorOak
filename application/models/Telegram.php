@@ -607,11 +607,11 @@ class __Module_Telegram_Sender extends CI_Model{
 		curl_setopt($handle, CURLOPT_TIMEOUT, 60);
 
 		if($this->use_internal_resolver){
+			// Verified 2026-12-22: 149.154.166.110 is the current api.telegram.org
+			// https://core.telegram.org/resources/cidr.txt
 			$apihosts = [
-				"149.154.167.197",
-				"149.154.167.198",
-				"149.154.167.199",
-				"149.154.167.200"
+				"149.154.166.110",
+				"149.154.167.220"
 			];
 			$apihost = $apihosts[mt_rand(0,count($apihosts) - 1)];
 			curl_setopt($handle, CURLOPT_RESOLVE, ["api.telegram.org:443:$apihost"]);
