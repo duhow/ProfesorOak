@@ -63,11 +63,16 @@ Una vez establecido un modo de partida, puedes cambiar las opciones una a una pa
 | `/set require_verified_kick on` | Activa la expulsión automática a quien no esté validado |
 | `/set antiafk 5-60` | Activa la expulsión automática a quien no hable en 5-60 minutos (desactivar con `off`) |
 | `/set shutup on` | Activa el modo silencioso |
+| `/set antispam 2` | Activa el antispam estricto: borra mensajes con teléfonos, menciones `@usuario` o enlaces y banea permanentemente al remitente, sin importar su antigüedad. |
 | `/set team_exclusive RED` | Configurar un grupo de color exclusivo [B/R/Y] (blue, red, yellow)|
 | `/set team_exclusive_kick on` | Expulsa a los usuarios que sean de distinto color
 | `/set limit_join on` | Cierra el grupo a nuevos usuarios. Cualquier usuario nuevo será baneado
 
 Oak no contesta nada cuando pones estos comandos. Tras ponerlos, vuelve a [comprobar la configuración actual](#secion11) para asegurarte de que se han aplicado los cambios.
+
+El antispam estricto revisa texto, pies de foto y mensajes editados, incluidos enlaces ocultos y dominios sin protocolo, antes de reenviar o ejecutar otros filtros. Requiere permisos de administrador para borrar mensajes y banear usuarios. No exceptúa administradores, aunque Telegram puede impedir su expulsión. Los mensajes enviados como canal o administrador anónimo se borran, pero no se banea al usuario ficticio que Telegram presenta como remitente. Los teléfonos sin entidad de Telegram se detectan como secuencias de 7 a 15 dígitos con separadores habituales; otros identificadores numéricos también pueden coincidir. Los enlaces o teléfonos deliberadamente ofuscados pueden no detectarse. Usa `/set antispam on` para volver al filtro anterior o `/set antispam off` para salir del modo estricto; esto no elimina los filtros antiguos independientes.
+
+También se bloquean las tarjetas de contacto que contienen un número de teléfono.
 
 ### Configuración. Otros<a name="section14">
 
@@ -297,4 +302,3 @@ La lista **se reinicia automáticamente** cuando esté previsto que cambien los 
 | `dónde hay POKEMON?`     | Pregunta la localización del nido del `POKEMON` |
 | `lista de nidos`     | Pregunta la lista de Pokémon añadidos |
 | `lista de nidos completa`     | Pregunta la lista completa de Pokémon añadidos con sus localizaciones |
-

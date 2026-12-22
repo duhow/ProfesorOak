@@ -187,6 +187,9 @@ elseif(
     $s = $pokemon->settings($chat, 'antispam');
     if($s === NULL){ $s = TRUE; }
     $str = "El antispam está " .($s ? "activado" : "desactivado");
+    if($s === 2 || $s === '2'){
+        $str .= " en modo estricto (borra mensajes y banea por teléfonos, menciones o enlaces)";
+    }
 
     $s = $pokemon->settings($chat, 'antiflood');
     if($s > 0){
